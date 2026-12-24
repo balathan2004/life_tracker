@@ -52,7 +52,16 @@ export interface dailyLogInterface {
   notes: string;
   encrypted?: boolean;
   mood: "great" | "good" | "okay" | "low" | "bad";
+  activities?: Activity[];
 }
+
+export type Activity = {
+  id?: string;
+  name: string;
+  description?: string;
+  startTime: number;
+  endTime: number;
+};
 
 export const initDailyLog = () => {
   const data: dailyLogInterface = {
@@ -78,6 +87,7 @@ export const initDailyLog = () => {
     travel: "",
     notes: "",
     mood: "okay",
+    activities: [],
   };
   return data;
 };

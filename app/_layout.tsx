@@ -49,7 +49,7 @@ export default function RootLayout() {
         <Provider store={store}>
           <SafeAreaProvider>
             <SafeAreaView
-              edges={["top", "left", "right"]}
+              edges={["top", "left", "right", "bottom"]}
               style={{
                 flex: 1,
                 backgroundColor: darkTheme.colors.background,
@@ -73,6 +73,11 @@ export default function RootLayout() {
 
                   <Stack.Screen
                     name="(daily_activity)"
+                    options={{ headerShown: false }}
+                  />
+
+                  <Stack.Screen
+                    name="(activities)"
                     options={{ headerShown: false }}
                   />
 

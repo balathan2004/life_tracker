@@ -46,7 +46,7 @@ const fontConfig = {
     fontFamily: "Poppins-Medium",
     fontWeight: "400",
     fontSize: 16,
-    lineHeight: 1.5 *16,
+    lineHeight: 1.5 * 16,
     letterSpacing: 0.4,
   },
   labelLarge: {
@@ -76,15 +76,48 @@ export const darkTheme = {
   ...MD3DarkTheme,
   colors: {
     ...MD3DarkTheme.colors,
-    primary: "#0a84ff",
-    background: "rgb(34, 37, 49)",
-    onBackground: "#ffffff",
-    surface: "#1c1c1e",
-    text: "#ffffff",
-    outline: "#333333",
-    error: "#ff453a",
-    onSurface: "#ffffff",
-    primaryContainer:"#141C2F"
+
+
+    // Primary
+    primary: "#0A84FF",
+    onPrimary: "#FFFFFF",
+    primaryContainer: "#141C2F",
+    onPrimaryContainer: "#D6E8FF",
+
+    // Background & surfaces
+    background: "#222531",
+    onBackground: "#FFFFFF",
+    surface: "#1C1C1E",
+    onSurface: "#FFFFFF",
+    surfaceVariant: "#2B3040",
+    onSurfaceVariant: "#A5ADBD",
+
+    // Borders & dividers
+    outline: "#454B5A",
+    outlineVariant: "#353B49",
+
+    // Secondary
+    secondary: "#A5B4CC",
+    onSecondary: "#172033",
+    secondaryContainer: "#303B50",
+    onSecondaryContainer: "#DCE6F5",
+
+    // Status
+    error: "#FF453A",
+    onError: "#FFFFFF",
+    errorContainer: "#4A2024",
+    onErrorContainer: "#FFDAD6",
+
+    // Additional status colours
+    success: "#30D158",
+    warning: "#FFD60A",
+    info: "#64D2FF",
+
+    // Text
+    text: "#FFFFFF",
+    disabled: "#737987",
+    placeholder: "#8B93A3",
+
   },
   fonts: fontConfig,
 };

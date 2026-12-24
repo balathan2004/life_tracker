@@ -2,10 +2,10 @@ import { format, isBefore, isSameDay } from "date-fns";
 import { router } from "expo-router";
 import React from "react";
 import { Pressable, View } from "react-native";
+import { moods } from "../home_components/MoodCard";
 import { dailyLogInterface } from "../interfaces";
 import { moodColors } from "../ui/logCardColors";
 import { ThemeText } from "../ui/TextElements";
-import { moods } from "./moodAccordition";
 
 interface props {
   data: dailyLogInterface;

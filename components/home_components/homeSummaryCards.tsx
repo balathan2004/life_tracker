@@ -2,6 +2,7 @@ import { useAuth } from "@/redux/api/authSlice";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import Feather from "@expo/vector-icons/Feather";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Link } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import { useTheme } from "react-native-paper";
@@ -23,7 +24,14 @@ export const FoodIconsCard = () => {
           paddingVertical: 12,
         }}
       >
-        <ThemeText variant="bodyLarge">Meals</ThemeText>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Ionicons
+            name="restaurant-outline"
+            size={24}
+            color={colors.onBackground}
+          />
+          <ThemeText variant="bodyLarge">Meals</ThemeText>
+        </View>
         <Link href="/(daily_activity)?form=0">
           <Feather name="edit" size={24} color={colors.onBackground} />
         </Link>
@@ -56,9 +64,16 @@ export function JournalCard() {
           paddingVertical: 12,
         }}
       >
-        <ThemeText variant="bodyLarge">Journal</ThemeText>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Ionicons
+            name="journal-outline"
+            size={24}
+            color={colors.onBackground}
+          />
+          <ThemeText variant="bodyLarge">Journal</ThemeText>
+        </View>
         <Link href="/(daily_activity)?form=1">
-          <Feather name="edit" size={24} color={colors.onBackground} />{" "}
+          <Feather name="edit" size={24} color={colors.onBackground} />
         </Link>
       </View>
       {Object.entries(renderData).map(([key, value]) => (
@@ -90,7 +105,14 @@ export function WellnessCard() {
           paddingVertical: 12,
         }}
       >
-        <ThemeText variant="bodyLarge">Wellness</ThemeText>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Ionicons
+            name="heart-outline"
+            size={24}
+            color={colors.onBackground}
+          />
+          <ThemeText variant="bodyLarge">Wellness</ThemeText>
+        </View>
         <Link href="/(daily_activity)?form=2">
           <Feather name="edit" size={24} color={colors.onBackground} />{" "}
         </Link>
@@ -105,6 +127,42 @@ export function WellnessCard() {
     </View>
   );
 }
+
+export const ActivityCard = () => {
+  const { dailyLog } = useAuth();
+  const { colors } = useTheme();
+
+  const renderData = dailyLog.activities || [];
+
+  return (
+    <View
+      style={[styles.container, { backgroundColor: colors.primaryContainer }]}
+    >
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          paddingVertical: 12,
+        }}
+      >
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Ionicons name="walk-outline" size={24} color={colors.onBackground} />
+          <ThemeText variant="bodyLarge">Activity</ThemeText>
+        </View>
+        <Link href="/(activities)">
+          <Feather name="edit" size={24} color={colors.onBackground} />{" "}
+        </Link>
+      </View>
+      {/* {renderData.map((item) => (
+        <SingleElement
+          key={index}
+          keyName={item.name}
+          value={item.description || ""}
+        ></SingleElement>
+      ))} */}
+    </View>
+  );
+};
 
 function SingleElement({
   keyName,

@@ -8,9 +8,12 @@ export default function QuoteBar() {
   useEffect(() => {
     const getQuote = async () => {
       const res = await fetchData(
-        "https://collab-quotes-server.vercel.app/public/get_one_random"
+        "https://collab-quotes-server.vercel.app/public/get_one_random",
       );
-      setQuote(res.quote[0].quote);
+
+      console.log({ res });
+
+      setQuote(res.data[0].quote);
     };
 
     getQuote();
@@ -19,9 +22,7 @@ export default function QuoteBar() {
   return (
     <View>
       {!!quote && (
-        <CenterText variant="bodySmall"
-          style={{  marginVertical: 16 }}
-        >
+        <CenterText variant="bodySmall" style={{ marginVertical: 16 }}>
           {quote}
         </CenterText>
       )}

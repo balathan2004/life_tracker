@@ -5,18 +5,18 @@ import { TextInput, TextInputProps } from "react-native-paper";
 import { ThemeText } from "../ui/TextElements";
 
 type Props = TextInputProps & {
-  inputLabel?: string;
+  label?: string;
 };
 
-const ThemeInput = ({ inputLabel, contentStyle, ...rest }: Props) => {
+const ThemeInput = ({ label, contentStyle, ...rest }: Props) => {
   const minheight = 38;
   const [height, setHeight] = useState(minheight);
 
   return (
     <View>
-      {inputLabel && (
+      {label && (
         <ThemeText style={{ fontSize: 16, marginBottom: 12 }}>
-          {inputLabel}
+          {label}
         </ThemeText>
       )}
       <TextInput

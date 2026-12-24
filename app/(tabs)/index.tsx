@@ -1,11 +1,12 @@
 import {
+  ActivityCard,
   FoodIconsCard,
   JournalCard,
   WellnessCard,
-} from "@/components/elements/homeSummaryCards";
-import MoodCard from "@/components/elements/moodAccordition";
-import QuoteBar from "@/components/elements/QuoteBar";
-import TimeCard from "@/components/elements/TimeCard";
+} from "@/components/home_components/homeSummaryCards";
+import MoodCard from "@/components/home_components/MoodCard";
+import QuoteBar from "@/components/home_components/QuoteBar";
+import TimeCard from "@/components/home_components/TimeCard";
 import { PrimaryButton } from "@/components/ui/buttons";
 import { CenterText } from "@/components/ui/TextElements";
 import { useAuth } from "@/redux/api/authSlice";
@@ -97,6 +98,8 @@ export default function Home() {
           <JournalCard />
 
           <WellnessCard />
+
+          <ActivityCard />
 
           <MoodCard />
 
